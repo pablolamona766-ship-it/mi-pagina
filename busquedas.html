@@ -3,24 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Búsquedas</title>
+<title>Búsqueda</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>BÚSQUEDAS</header>
-<input type="text" placeholder="Buscar por nombre o ciudad" style="width:100%;padding:12px;border-radius:10px;border:0;margin:10px 0;">
-<div style="display:flex;gap:8px;flex-wrap:wrap;">
-<button>Online</button>
-<button>Nuevos</button>
-<button>Cerca de mí</button>
-<button>Con foto</button>
-<button>Con video</button>
+<header>BÚSQUEDA +18</header>
+<div class="card">
+<h2>Buscar cerca tuyo</h2>
+
+<label>Provincia</label><br>
+<select id="provincia" onchange="cargarCiudades()" style="width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;">
+<option value="">Elegí provincia</option>
+<option value="Buenos Aires">Buenos Aires</option>
+<option value="Catamarca">Catamarca</option>
+<option value="Chaco">Chaco</option>
+<option value="Chubut">Chubut</option>
+<option value="Córdoba">Córdoba</option>
+<option value="Corrientes">Corrientes</option>
+<option value="Entre Ríos">Entre Ríos</option>
+<option value="Formosa">Formosa</option>
+<option value="Jujuy">Jujuy</option>
+<option value="La Pampa">La Pampa</option>
+<option value="La Rioja">La Rioja</option>
+<option value="Mendoza">Mendoza</option>
+<option value="Misiones">Misiones</option>
+<option value="Neuquén">Neuquén</option>
+<option value="Río Negro">Río Negro</option>
+<option value="Salta">Salta</option>
+<option value="San Juan">San Juan</option>
+<option value="San Luis">San Luis</option>
+<option value="Santa Cruz">Santa Cruz</option>
+<option value="Santa Fe">Santa Fe</option>
+<option value="Santiago del Estero">Santiago del Estero</option>
+<option value="Tierra del Fuego">Tierra del Fuego</option>
+<option value="Tucumán">Tucumán</option>
+<option value="CABA">Ciudad de Buenos Aires</option>
+</select>
+
+<label>Ciudad</label><br>
+<select id="ciudad" style="width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;">
+<option value="">Primero elegí provincia</option>
+</select>
+
+<label>Edad</label><br>
+<select style="width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;">
+<option>18 a 25</option>
+<option>26 a 35</option>
+<option>36 a 45</option>
+<option>46+</option>
+</select>
+
+<button onclick="buscar()">BUSCAR</button>
 </div>
-<h3>RESULTADOS CERCA DE SAN FRANCISCO</h3>
-<div class="card"><b>Mauro22 - 32 años - San Francisco</b><br>En línea hace 2 min<br><button>VER PERFIL</button> <button>CHATEAR</button></div>
-<div class="card"><b>Leo1974 - 51 años - Frontera</b><br>En línea hace 10 min<br><button>VER PERFIL</button> <button>CHATEAR</button></div>
-<div class="card"><b>Lucxxx - 28 años - Córdoba</b><br>En línea hace 25 min<br><button>VER PERFIL</button> <button>CHATEAR</button></div>
-<div class="card"><b>Seba_Cba - 35 años - Córdoba</b><br>En línea hace 1 hora<br><button>VER PERFIL</button> <button>CHATEAR</button></div>
+
+<div class="card" id="resultados">
+<h3>Perfiles</h3>
+<p>Elegí provincia y ciudad y tocá BUSCAR.</p>
+</div>
+
+<script>
+var ciudadesPorProvincia = {
+"Buenos Aires": ["La Plata","Mar del Plata","Bahía Blanca","Tandil","Quilmes","Lanús"],
+"Catamarca": ["San Fernando del Valle","Valle Viejo","Belén"],
+"Chaco": ["Resistencia","Barranqueras","Sáenz Peña"],
+"Chubut": ["Rawson","Trelew","Puerto Madryn","Comodoro Rivadavia"],
+"Córdoba": ["Córdoba Capital","San Francisco","Villa María","Río Cuarto","Carlos Paz","Alta Gracia"],
+"Corrientes": ["Corrientes Capital","Goya","Mercedes","Paso de los Libres"],
+"Entre Ríos": ["Paraná","Concordia","Gualeguaychú","Concepción del Uruguay"],
+"Formosa": ["Formosa Capital","Clorinda","Pirané"],
+"Jujuy": ["San Salvador de Jujuy","Palpalá","Perico"],
+"La Pampa": ["Santa Rosa","General Pico","Toay"],
+"La Rioja": ["La Rioja Capital","Chilecito","Aimogasta"],
+"Mendoza": ["Mendoza Capital","San Rafael","Godoy Cruz","Maipú"],
+"Misiones": ["Posadas","Oberá","Eldorado","Puerto Iguazú"],
+"Neuquén": ["Neuquén Capital","Cutral Có","Zapala"],
+"Río Negro": ["Viedma","Bariloche","General Roca","Cipolletti"],
+"Salta": ["Salta Capital","Orán","Tartagal","Cafayate"],
+"San Juan": ["San Juan Capital","Rawson","Chimbas","Pocito"],
+"San Luis": ["San Luis Capital","Villa Mercedes","Merlo"],
+"Santa Cruz": ["Río Gallegos","Caleta Olivia","El Calafate"],
+"Santa Fe": ["Santa Fe Capital","Rosario","Rafaela","Venado Tuerto"],
+"Santiago del Estero": ["Santiago Capital","La Banda","Termas de Río Hondo"],
+"Tierra del Fuego": ["Ushuaia","Río Grande","Tolhuin"],
+"Tucumán": ["San Miguel de Tucumán","Tafí Viejo","Yerba Buena"],
+"CABA": ["Palermo","Belgrano","Recoleta","Caballito","Almagro"]
+};
+
+function cargarCiudades() {
+var prov = document.getElementById("provincia").value;
+var sel = document.getElementById("ciudad");
+sel.innerHTML = "";
+if(!prov){
+sel.innerHTML = "<option>Primero elegí provincia</option>";
+return;
+}
+sel.innerHTML = "<option>Elegí ciudad</option>";
+ciudadesPorProvincia[prov].forEach(function(c){
+sel.innerHTML += "<option>"+c+"</option>";
+});
+}
+
+function buscar(){
+var prov = document.getElementById("provincia").value;
+var ciu = document.getElementById("ciudad").value;
+if(!prov || !ciu || ciu.includes("Elegí")){
+document.getElementById("resultados").innerHTML = "<h3>Perfiles</h3><p>Primero elegí provincia y ciudad.</p>";
+return;
+}
+document.getElementById("resultados").innerHTML = "<h3>Perfiles en "+ciu+", "+prov+"</h3><p>👤 Natisanfco - 34 años - "+ciu+"</p><p>👤 María - 29 años - "+ciu+"</p><p>👤 Carlos - 38 años - "+ciu+"</p><button onclick=\"window.location.href='chat.html'\">Chatear</button>";
+}
+</script>
+
 <nav>
 <a href="index.html">Inicio</a>
 <a href="busquedas.html">Búsqueda</a>
