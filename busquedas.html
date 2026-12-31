@@ -40,25 +40,25 @@
 <option value="CABA">Ciudad de Buenos Aires</option>
 </select>
 
-<label>Ciudad</label><br>
-<select id="ciudad" style="width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;">
-<option value="">Primero elegí provincia</option>
+<label><input type="checkbox" id="premium" onchange="togglePremium()"> Soy Premium ⭐ - Yo pago, quiero elegir ciudad</label><br><br>
+
+<label>Ciudad - Solo Premium ⭐</label><br>
+<select id="ciudad" disabled style="width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;">
+<option value="">Solo para usuarios que pagan</option>
 </select>
 
-<label>Edad</label><br>
-<select style="width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;">
-<option>18 a 25</option>
-<option>26 a 35</option>
-<option>36 a 45</option>
-<option>46+</option>
-</select>
+<label>Edad desde</label><br>
+<input type="number" id="edadDesde" value="18" min="18" max="99" style="width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;">
+<label>Edad hasta</label><br>
+<input type="number" id="edadHasta" value="45" min="18" max="99" style="width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;">
 
 <button onclick="buscar()">BUSCAR</button>
+<p style="font-size:12px;">Gratis: ves toda la provincia. Premium: elegís ciudad exacta.</p>
 </div>
 
 <div class="card" id="resultados">
 <h3>Perfiles</h3>
-<p>Elegí provincia y ciudad y tocá BUSCAR.</p>
+<p>Elegí provincia y tocá BUSCAR.</p>
 </div>
 
 <script>
@@ -89,7 +89,19 @@ var ciudadesPorProvincia = {
 "CABA": ["Palermo","Belgrano","Recoleta","Caballito","Almagro"]
 };
 
-function cargarCiudades() {
+function togglePremium(){
+var esPremium = document.getElementById("premium").checked;
+var sel = document.getElementById("ciudad");
+sel.disabled = !esPremium;
+if(!esPremium){
+sel.innerHTML = "<option>Solo para usuarios que pagan</option>";
+} else {
+cargarCiudades();
+}
+}
+
+function cargarCiudades(){
+if(!document.getElementById("premium").checked) return;
 var prov = document.getElementById("provincia").value;
 var sel = document.getElementById("ciudad");
 sel.innerHTML = "";
@@ -105,12 +117,19 @@ sel.innerHTML += "<option>"+c+"</option>";
 
 function buscar(){
 var prov = document.getElementById("provincia").value;
+var esPremium = document.getElementById("premium").checked;
 var ciu = document.getElementById("ciudad").value;
-if(!prov || !ciu || ciu.includes("Elegí")){
-document.getElementById("resultados").innerHTML = "<h3>Perfiles</h3><p>Primero elegí provincia y ciudad.</p>";
+var desde = document.getElementById("edadDesde").value || 18;
+var hasta = document.getElementById("edadHasta").value || 99;
+if(!prov){
+document.getElementById("resultados").innerHTML = "<h3>Perfiles</h3><p>Primero elegí provincia.</p>";
 return;
 }
-document.getElementById("resultados").innerHTML = "<h3>Perfiles en "+ciu+", "+prov+"</h3><p>👤 Natisanfco - 34 años - "+ciu+"</p><p>👤 María - 29 años - "+ciu+"</p><p>👤 Carlos - 38 años - "+ciu+"</p><button onclick=\"window.location.href='chat.html'\">Chatear</button>";
+if(esPremium && ciu && !ciu.includes("Elegí")){
+document.getElementById("resultados").innerHTML = "<h3>⭐ Premium - Perfiles en "+ciu+", "+prov+" de "+desde+" a "+hasta+" años</h3><p>👤 Natisanfco - 34 años - "+ciu+"</p><p>👤 María - 29 años - "+ciu+"</p><button onclick=\"window.location.href='chat.html'\">Chatear</button>";
+} else {
+document.getElementById("resultados").innerHTML = "<h3>Perfiles en toda "+prov+" de "+desde+" a "+hasta+" años</h3><p>👤 Natisanfco - 34 años - San Francisco</p><p>👤 María - 29 años - Córdoba Capital</p><p>👤 Carlos - 38 años - Villa María</p><p style='font-size:12px;'>⭐ Hacete Premium para filtrar por ciudad exacta.</p><button onclick=\"window.location.href='chat.html'\">Chatear</button>";
+}
 }
 </script>
 
