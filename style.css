@@ -1,0 +1,9 @@
+body { background:#12101c; color:white; font-family:Arial; margin:0; padding:10px; padding-bottom:70px; }
+header { background:#1e1a32; padding:15px; font-weight:bold; }
+.dorado { background:#ffc832; color:black; padding:15px; border-radius:12px; margin:10px 0; }
+.card { background:#2d2846; padding:12px; border-radius:12px; margin:8px 0; }
+.visitas { display:flex; gap:10px; }
+.user { background:#3c3560; padding:20px; border-radius:12px; }
+nav { position:fixed; bottom:0; left:0; right:0; background:#1e1a32; display:flex; justify-content:space-around; padding:12px; }
+nav a { color:white; text-decoration:none; }
+button { background:black; color:#ffc832; border:0; padding:10px; border-radius:8px; margin-top:8px; }
