@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Dueño</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>👑 ADMIN - SOLO DUEÑO</header>
+<div class="card">
+<h2>Panel del Dueño</h2>
+<p>Bienvenido <b>Natisanfco - CREADOR</b><br>Tenés todos los privilegios: ver, bloquear y eliminar cuentas.</p>
+<p>⭐ Premium: <b>ACTIVADO PARA SIEMPRE</b><br>📍 Ciudad: <b>Todas desbloqueadas</b></p>
+<button onclick="window.location.href='busquedas.html'">Buscar como Dueño - Todo desbloqueado</button>
+</div>
+
+<div class="card">
+<h3>Cuentas registradas</h3>
+<div id="lista"></div>
+</div>
+
+<div class="card">
+<h3>Agregar cuenta de prueba</h3>
+<input type="text" id="nuevoNombre" placeholder="Nombre" style="width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;">
+<input type="text" id="nuevaCiudad" placeholder="Ciudad, Provincia" style="width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;">
+<button onclick="agregar()">Agregar cuenta</button>
+</div>
+
+<script>
+var usuarios = [
+{nombre:"Natisanfco - DUEÑO", ciudad:"San Francisco, Córdoba", edad:34},
+{nombre:"María", ciudad:"Córdoba Capital, Córdoba", edad:29},
+{nombre:"Carlos", ciudad:"Villa María, Córdoba", edad:38},
+{nombre:"Laura", ciudad:"Rosario, Santa Fe", edad:26}
+];
+
+function mostrar(){
+var html = "";
+usuarios.forEach(function(u, i){
+html += "<div style='border-bottom:1px solid #555;padding:10px 0;'><b>"+u.nombre+"</b><br>"+u.edad+" años - "+u.ciudad+"<br><button onclick='eliminar("+i+")' style='background:#ff3333;margin-top:8px;'>ELIMINAR CUENTA ❌</button></div>";
+});
+document.getElementById("lista").innerHTML = html;
+}
+
+function eliminar(i){
+if(confirm("¿Seguro querés eliminar a "+usuarios[i].nombre+"?")){
+usuarios.splice(i,1);
+mostrar();
+alert("Cuenta eliminada");
+}
+}
+
+function agregar(){
+var n = document.getElementById("nuevoNombre").value;
+var c = document.getElementById("nuevaCiudad").value;
+if(!n) return alert("Poné un nombre");
+usuarios.push({nombre:n, ciudad:c, edad:25});
+mostrar();
+document.getElementById("nuevoNombre").value="";
+document.getElementById("nuevaCiudad").value="";
+}
+
+mostrar();
+</script>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="busquedas.html">Búsqueda</a>
+<a href="chat.html">Chat</a>
+<a href="perfil.html">Perfil</a>
+</nav>
+</body>
+</html>
